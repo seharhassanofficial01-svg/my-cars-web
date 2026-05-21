@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TurboDrive | Premium Cars</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- CSS STYLING --- */
+        :root {
+            --primary-color: #823eff;
+            --secondary-color: #1a1a1a;
+            --dark-bg: #0f0f0f;
+            --text-light: #ffffff;
+            --text-dark: #333333;
+            --gray-card: #1f1f1f;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            overflow-x: hidden;
+        }
+
+        /* Header & Navigation */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background-color: rgba(26, 26, 26, 0.95);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #2c2c2c;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--primary-color);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover, nav ul li a.active {
+            color: var(--primary-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 0 8%;
+            padding-top: 80px;
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+
+        .hero h1 span {
+            color: var(--primary-color);
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            color: #ccc;
+            max-width: 600px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            background-color: var(--primary-color);
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 5px;
+            transition: background 0.3s, transform 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #e03232;
+            transform: translateY(-2px);
+        }
+
+        /* Showroom / Filter Section */
+        .showroom {
+            padding: 80px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: var(--primary-color);
+            margin: 10px auto 0;
+        }
+
+        /* Filter Buttons */
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+            gap: 15px;
+        }
+
+        .filter-btn {
+            padding: 8px 20px;
+            background-color: var(--secondary-color);
+            color: white;
+            border: 1px solid #333;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        /* Car Grid */
+        .car-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .car-card {
+            background-color: var(--gray-card);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            transition: transform 0.3s;
+        }
+
+        .car-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .car-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background-color: #2c2c2c;
+        }
+
+        .car-info {
+            padding: 20px;
+        }
+
+        .car-name {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .car-details {
+            display: flex;
+            justify-content: space-between;
+            color: #aaa;
+            font-size: 14px;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #333;
+            padding-bottom: 10px;
+        }
+
+        .car-price-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .car-price {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        /* Contact Section */
+        .contact {
+            background-color: var(--secondary-color);
+            padding: 80px 8%;
+        }
+
+        .contact-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--dark-bg);
+            border: 1px solid #333;
+            color: white;
+            border-radius: 5px;
+            font-size: 15px;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        /* Footer */
+        footer {
+            background-color: #0a0a0a;
+            text-align: center;
+            padding: 20px;
+            font-size: 14px;
+            color: #777;
+            border-top: 1px solid #1f1f1f;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            header { padding: 15px 5%; }
+            nav ul { display: none; } /* Simple layout for code brevity */
+            .hero h1 { font-size: 38px; }
+            .filter-buttons { flex-wrap: wrap; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- --- HTML STRUCTURE --- -->
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="logo">Turbo<span>Drive</span></div>
+        <nav>
+            <ul>
+                <li><a href="#" class="active">Home</a></li>
+                <li><a href="#showroom">Showroom</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Find Your <span>Dream Car</span></h1>
+        <p>Explore the finest collection of sports, luxury, and exotic premium vehicles tailored just for your speed and comfort.</p>
+        <a href="#showroom" class="btn">Explore Showroom</a>
+    </section>
+
+    <!-- Showroom Section -->
+    <section class="showroom" id="showroom">
+        <h2 class="section-title">Our Fleet</h2>
+        
+        <!-- JQuery Filter Buttons -->
+        <div class="filter-buttons">
+            <button class="filter-btn active" data-filter="all">All Cars</button>
+            <button class="filter-btn" data-filter="sports">Sports</button>
+            <button class="filter-btn" data-filter="luxury">Luxury</button>
+            <button class="filter-btn" data-filter="suv">SUVs</button>
+        </div>
+
+        <!-- Car Cards Grid -->
+        <div class="car-grid">
+            <!-- Car 1 (Sports) -->
+            <div class="car-card" data-category="sports">
+                <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=500&q=80" alt="Porsche 911" class="car-img">
+                <div class="car-info">
+                    <div class="car-name">Porsche 911 Carrera</div>
+                    <div class="car-details">
+                        <span><i class="fa-solid fa-gauge"></i> 320 km/h</span>
+                        <span><i class="fa-solid fa-gears"></i> Automatic</span>
+                    </div>
+                    <div class="car-price-row">
+                        <div class="car-price">$120,000</div>
+                        <button class="btn btn-sm order-btn">View Details</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Car 2 (Luxury) -->
+            <div class="car-card" data-category="luxury">
+                <img src="https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&w=500&q=80" alt="Mercedes S-Class" class="car-img">
+                <div class="car-info">
+                    <div class="car-name">Mercedes-Benz S-Class</div>
+                    <div class="car-details">
+                        <span><i class="fa-solid fa-gauge"></i> 250 km/h</span>
+                        <span><i class="fa-solid fa-gears"></i> Automatic</span>
+                    </div>
+                    <div class="car-price-row">
+                        <div class="car-price">$115,000</div>
+                        <button class="btn btn-sm order-btn">View Details</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Car 3 (SUV) -->
+            <div class="car-card" data-category="suv">
+                <img src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=500&q=80" alt="Range Rover" class="car-img">
+                <div class="car-info">
+                    <div class="car-name">Range Rover Sport</div>
+                    <div class="car-details">
+                        <span><i class="fa-solid fa-gauge"></i> 220 km/h</span>
+                        <span><i class="fa-solid fa-gears"></i> AWD</span>
+                    </div>
+                    <div class="car-price-row">
+                        <div class="car-price">$95,000</div>
+                        <button class="btn btn-sm order-btn">View Details</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Car 4 (Sports) -->
+            <div class="car-card" data-category="sports">
+                <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=500&q=80" alt="Chevrolet Corvette" class="car-img">
+                <div class="car-info">
+                    <div class="car-name">Chevrolet Corvette V8</div>
+                    <div class="car-details">
+                        <span><i class="fa-solid fa-gauge"></i> 310 km/h</span>
+                        <span><i class="fa-solid fa-gears"></i> Automatic</span>
+                    </div>
+                    <div class="car-price-row">
+                        <div class="car-price">$85,000</div>
+                        <button class="btn btn-sm order-btn">View Details</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <h2 class="section-title">Inquire Now</h2>
+        <div class="contact-container">
+            <form id="carForm">
+                <div class="form-group">
+                    <input type="text" id="name" placeholder="Your Name" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" id="email" placeholder="Your Email" required>
+                </div>
+                <div class="form-group">
+                    <textarea id="message" rows="5" placeholder="Which car are you interested in?" required></textarea>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 TurboDrive Premium Showroom. All rights reserved.</p>
+    </footer>
+
+    <!-- --- JAVASCRIPT & JQUERY --- -->
+    <!-- Including jQuery Library -->
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+    
+    <script>
+        $(document).ready(function() {
+            // 1. jQuery Car Filter Feature
+            $('.filter-btn').click(function() {
+                // Active class switch
+                $('.filter-btn').removeClass('active');
+                $(this).addClass('active');
+
+                let filterValue = $(this).attr('data-filter');
+
+                if(filterValue == 'all') {
+                    $('.car-card').fadeIn(400);
+                } else {
+                    $('.car-card').hide();
+                    $(`.car-card[data-category="${filterValue}"]`).fadeIn(400);
+                }
+            });
+
+            // 2. Click interaction on View Details button
+            $('.order-btn').click(function() {
+                let carName = $(this).closest('.car-info').find('.car-name').text();
+                alert(`Thank you for your interest in ${carName}! Please fill the form below to get exact quotes.`);
+                
+                // Smooth scroll to contact form
+                $('html, body').animate({
+                    scrollTop: $("#contact").offset().top - 50
+                }, 800);
+                
+                // Automatically set value in message box
+                $('#message').val(`Hi, I am interested in the ${carName}. Please provide more details regarding registration and delivery.`);
+            });
+
+            // 3. Form Validation and Submit Event (Vanilla JS + jQuery logic)
+            $('#carForm').on('submit', function(e) {
+                e.preventDefault(); // Stop page reload
+                
+                let name = $('#name').val().trim();
+                let email = $('#email').val().trim();
+
+                if(name !== "" && email !== "") {
+                    alert(`Thank you ${name}! Your inquiry has been submitted successfully. Our agent will contact you at ${email} shortly.`);
+                    this.reset(); // Clear form
+                }
+            });
+        });
+    </script>
+</body>
+</html>
